@@ -14,6 +14,9 @@
     <script type="module" src="script.js?v=20261103-switch2"></script>
     <!-- EmailJS 郵件服務 SDK -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="apple-touch-icon" href="./image/icon-192.png">
 </head>
 <body>
 
@@ -445,6 +448,17 @@
             </button>
         </div>
     </div>
-
+    
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("./sw.js")
+            .then(() => console.log("PWA Service Worker 註冊成功"))
+            .catch((err) => console.error("PWA Service Worker 註冊失敗：", err));
+        });
+      }
+    </script>
+    
 </body>
 </html>
