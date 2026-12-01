@@ -2,7 +2,7 @@
 // 🌟 1. 引入 Firebase SDK
 // ==========================================
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getAuth,signInWithPopup,GoogleAuthProvider,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 import { getFirestore, doc, setDoc, addDoc, collection, query, orderBy, limit, getDocs, increment, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
 // ==========================================
@@ -32,12 +32,12 @@ const workoutView = document.getElementById("workout-view");
 const actionsGrid = document.getElementById("actions-grid");
 const btnBackHome = document.getElementById("btn-back-home");
 
-// --- 🌟 新增：左側控制區元素 ---
+// --- 左側控制區元素 ---
 const quickSwitchSelect = document.getElementById("quick-switch-select");
 const btnTutorial = document.getElementById("btn-tutorial");
 const tutorialVideoContainer = document.getElementById("tutorial-video-container");
 const tutorialVideo = document.getElementById("tutorial-video");
-// --------------------------------
+
 const currentWorkoutTitle = document.getElementById("current-workout-title");
 
 const videoElement = document.getElementById("video");
@@ -51,11 +51,23 @@ const treeInfo = document.getElementById("tree-info");
 const squatInfo = document.getElementById("squat-info");
 const raiseInfo = document.getElementById("raise-info");
 const sideStretchInfo = document.getElementById("side-stretch-info");
+const dancerInfo = document.getElementById("dancer-info"); 
+const triangleInfo = document.getElementById("triangle-info");
+const warrior2Info = document.getElementById("warrior2-info");
+
 const armStatusDiv = document.getElementById("arm-status");
 const legStatusDiv = document.getElementById("leg-status");
 const squatStatusDiv = document.getElementById("squat-status");
 const raiseStatusDiv = document.getElementById("raise-status");
 const sideStretchStatusDiv = document.getElementById("side-stretch-status");
+const dancerStatusDiv = document.getElementById("dancer-status");
+const triangleStatusDiv = document.getElementById("triangle-status");
+const sideLungeInfo = document.getElementById("side-lunge-info");
+const sideLungeStatusDiv = document.getElementById("side-lunge-status");
+const crossArmStretchInfo = document.getElementById("cross-arm-stretch-info");
+const crossArmStretchStatusDiv = document.getElementById("cross-arm-stretch-status");
+const warrior2StatusDiv = document.getElementById("warrior2-status");
+
 const saveStatusDiv = document.getElementById("save-status");
 
 const loginBtn = document.getElementById("login-btn");
@@ -104,7 +116,6 @@ const RAISE = {
     elbowMin: 140
 };
 
-
 // ==========================================
 // 🌟 4. 動作資料庫
 // ==========================================
@@ -113,8 +124,8 @@ const POSE_DATABASE = [
         id: "tree",
         title: "大樹式",
         subtitle: "Tree Pose",
-        img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80",
-        videoUrl: "https://www.youtube.com/embed/jMez5L0w4yI",
+        img: "image/tree.png",
+        videoUrl: "https://www.youtube.com/embed/jCRAZC-yYKQ",
         desc: "大樹式能訓練下肢肌力、單腳平衡感與專注度。",
         tips: [
             "單腳伸直站穩，另一腳曲膝抬起貼於大腿或小腿內側",
@@ -126,8 +137,8 @@ const POSE_DATABASE = [
         id: "squat",
         title: "深蹲",
         subtitle: "Squat",
-        img: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=600&q=80",
-        videoUrl: "https://www.youtube.com/embed/PpP98TMiVKY",
+        img: "image/squat.png",
+        videoUrl: "https://www.youtube.com/embed/CQNHqvFjljs",
         desc: "深蹲能強化臀大肌、股四頭肌與核心穩定度。",
         tips: [
             "雙腳與肩同寬，腳尖微外展 15-30 度",
@@ -139,8 +150,8 @@ const POSE_DATABASE = [
         id: "Raise",
         title: "平舉",
         subtitle: "Raise",
-        img: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=600&q=80",
-        videoUrl: "",
+        img: "image/raise.png",
+        videoUrl: "https://www.youtube.com/embed/ASEIOoRLi6k",
         desc: "平舉能增強肩膀三角肌與上肢控制力。",
         tips: [
             "雙臂向兩側抬起與地面平行",
@@ -149,16 +160,83 @@ const POSE_DATABASE = [
         ]
     },
     {
-    id: "sideStretch",
-    title: "側腰拉伸",
-    subtitle: "Standing Side Stretch",
-    img: "https://images.pexels.com/photos/8809597/pexels-photo-8809597.jpeg?auto=compress&cs=tinysrgb&w=600",
-    videoUrl: "",
-    desc: "站姿側腰拉伸：單手向上延伸，身體緩慢向另一側側彎。",
-    tips: [
-        "正面朝向鏡頭，讓雙手、髖部及雙腳完整入鏡",
-        "雙腳站穩、膝蓋自然伸直，單手向上延伸",
-        "向舉高手臂的另一側側彎，在舒適範圍內停留"
+        id: "sideStretch",
+        title: "側腰拉伸",
+        subtitle: "Standing Side Stretch",
+        img: "image/sidelength.png",
+        videoUrl: "https://www.youtube.com/embed/1b55p0FsTg0",
+        desc: "站姿側腰拉伸：單手向上延伸，身體緩慢向另一側側彎。",
+        tips: [
+            "正面朝向鏡頭，讓雙手、髖部及雙腳完整入鏡",
+            "雙腳站穩、膝蓋自然伸直，單手向上延伸",
+            "向舉高手臂的另一側側彎，在舒適範圍內停留"
+        ]
+    },
+    {
+        id: "dancer",
+        title: "舞王式",
+        subtitle: "Dancer Pose",
+        img: "image/dance.png",
+        videoUrl: "https://www.youtube.com/embed/R7HMp_LOZ3M",
+        desc: "舞王式能深度延展胸腔與肩膀、伸展大腿前側，並大幅增強單腳平衡感與核心力量。",
+        tips: [
+            "單腳站穩伸直，另一腳曲膝向後上方抬起",
+            "同側手向後握住腳背或腳踝，另一手向前平舉延展",
+            "上半身自然前傾微挺胸，維持骨盆穩定不翻轉"
+        ]
+    },
+    {
+        id: "triangle",
+        title: "三角式",
+        subtitle: "Triangle Pose",
+        img: "image/triangle.png",
+        videoUrl: "https://www.youtube.com/embed/VfVqvCF_seE",
+        desc: "三角式能強化腿部與核心肌群，開展胸腔與髖關節，並深度延展大腿後側。",
+        tips: [
+            "雙腳張開約兩倍肩寬，雙腿膝蓋保持伸直不微彎",
+            "上半身向一側側傾，一手下放輕觸小腿或腳踝",
+            "另一手筆直向上延伸，雙臂展開呈一直線"
+        ]
+    },
+    {
+        id: "sideLunge",
+        title: "側弓箭步",
+        subtitle: "Side Lunge",
+        img: "image/sidelunge.png",
+        videoUrl: "https://www.youtube.com/embed/KZdrZjsht7M",
+        desc: "雙腳向左右分開，一側屈膝，另一側腿伸直，重心移向屈膝側。",
+        tips: [
+            "正面朝向鏡頭，讓肩膀、髖部、膝蓋與雙腳完整入鏡",
+            "雙腳向左右分開，一側屈膝，另一側腿自然伸直",
+            "雙手可於胸前合十，上半身保持穩定",
+            "在舒適範圍內維持姿勢，左右兩側皆可練習"
+        ]
+    },
+    {
+        id: "crossArmStretch",
+        title: "站立十字臂拉伸",
+        subtitle: "Standing Cross-Body Shoulder Stretch",
+        img: "image/cross-arm-stretch.png",
+        videoUrl: "https://www.youtube.com/embed/wSDwXhJz8DI",
+        desc: "站姿將一隻手臂橫跨胸前，另一手彎曲扶住上臂或手肘附近。",
+        tips: [
+            "正面朝向鏡頭，讓雙肩、手肘與手腕完整入鏡",
+            "將一隻手臂橫跨胸前，手肘自然伸直",
+            "另一手彎曲，扶住被拉伸手臂的上臂或手肘附近",
+            "上半身保持直立，在舒適範圍內維持姿勢"
+        ]
+    },
+    {
+        id: "warrior2",
+        title: "英雄二式",
+        subtitle: "Warrior II",
+        img: "image/hero.png",
+        videoUrl: "https://www.youtube.com/embed/rikZSIladqw",
+        desc: "英雄二式能強化下肢與核心力量，開展骨盆與胸腔，並增強專注力與身體平衡感。",
+        tips: [
+            "雙腳大步張開，前腳屈膝約 90 度，後腳保持自然打直",
+            "上半身維持垂直地面不前傾，骨盆擺正",
+            "雙手向前後平行地面伸直，頭轉向看向前手方向"
         ]
     }
 ];
@@ -244,9 +322,109 @@ let speechQueue = [];
 
 let pose = null;
 let camera = null;
+let sideLungeHoldSide = null;
+let crossArmStretchHoldSide = null;
 
 // 未完成登入或查詢前，也先顯示完整月曆。
 renderCheckInCalendar();
+
+// ==========================================
+// 網頁導覽：支援瀏覽器的返回與前進箭頭
+// ==========================================
+
+history.replaceState({
+    yogaPage: "landing",
+    poseId: null
+}, "");
+
+function navigatePage(page, {
+    poseId = null,
+    replace = false,
+    fromHistory = false
+} = {}) {
+    if (!["landing", "home", "workout"].includes(page)) {
+        page = "landing";
+    }
+
+    if (!currentUser && page !== "landing") {
+        page = "landing";
+    }
+
+    const poseItem = page === "workout"
+        ? POSE_DATABASE.find(
+            p => p.id.toLowerCase() === String(poseId).toLowerCase()
+        )
+        : null;
+
+    if (page === "workout" && !poseItem) {
+        page = "home";
+    }
+
+    const state = {
+        yogaPage: page,
+        poseId: page === "workout" ? poseItem.id : null
+    };
+
+    const sameState =
+        history.state?.yogaPage === state.yogaPage
+        && history.state?.poseId === state.poseId;
+
+    if (fromHistory) {
+        if (!sameState) {
+            history.replaceState(state, "");
+        }
+    } else if (replace) {
+        history.replaceState(state, "");
+    } else if (!sameState) {
+        history.pushState(state, "");
+    }
+
+    closeAllPanels();
+    leaveWorkoutCleanup();
+
+    if (landingPage) {
+        landingPage.style.display =
+            page === "landing" ? "flex" : "none";
+    }
+
+    if (homeView) {
+        homeView.style.display =
+            page === "home" ? "flex" : "none";
+    }
+
+    if (workoutView) {
+        workoutView.style.display =
+            page === "workout" ? "flex" : "none";
+    }
+
+    if (page === "home") {
+        renderActionGrid();
+    } else if (page === "workout") {
+        selectedPoseId = poseItem.id;
+
+        if (currentWorkoutTitle) {
+            currentWorkoutTitle.innerText =
+                `${poseItem.title} 練習室`;
+        }
+
+        if (quickSwitchSelect) {
+            quickSwitchSelect.value = poseItem.id;
+        }
+
+        showPoseUI(poseItem.id);
+        startCamera();
+        openPoseIntro(poseItem.id);
+    }
+
+    window.scrollTo(0, 0);
+}
+
+window.addEventListener("popstate", event => {
+    navigatePage(event.state?.yogaPage ?? "landing", {
+        poseId: event.state?.poseId ?? null,
+        fromHistory: true
+    });
+});
 
 // ==========================================
 // 🌟 6. Firebase 身份驗證邏輯
@@ -286,12 +464,7 @@ onAuthStateChanged(auth, user => {
         if (userWelcome) {
             userWelcome.innerText = "請先登入以記錄你的練習成果";
         }
-
-        if (landingPage) landingPage.style.display = "flex";
-        if (homeView) homeView.style.display = "none";
-        if (workoutView) workoutView.style.display = "none";
-
-        leaveWorkoutCleanup();
+        navigatePage("landing", { replace: true });
     }
 });
 
@@ -303,9 +476,7 @@ loginBtn?.addEventListener("click", () => {
 });
 
 startBtn?.addEventListener("click", () => {
-    if (landingPage) landingPage.style.display = "none";
-    if (homeView) homeView.style.display = "flex";
-    renderActionGrid();
+    navigatePage("home");
 });
 
 logoutBtn?.addEventListener("click", () => {
@@ -313,7 +484,7 @@ logoutBtn?.addEventListener("click", () => {
 });
 
 // ==========================================
-// 7. 首頁動態渲染 3 個動作卡片
+// 7. 首頁動態渲染動作卡片
 // ==========================================
 function renderActionGrid() {
     if (!actionsGrid) return;
@@ -345,37 +516,15 @@ function renderActionGrid() {
 }
 
 function enterWorkout(poseId) {
-    closeAllPanels();
-
-    if (homeView) homeView.style.display = "none";
-    if (workoutView) workoutView.style.display = "flex";
-
-    selectedPoseId = poseId;
-
-    const poseItem = POSE_DATABASE.find(p => p.id === poseId);
-
-    if (currentWorkoutTitle && poseItem) {
-        currentWorkoutTitle.innerText = `${poseItem.title} 練習室`;
-    }
-
-    // 🌟   新增：進入練習室時，讓左側下拉選單切換到正確的動作
-    // 確保選單 value 與動作 id 的大小寫一致（新版直接使用 Raise）。
-    if (quickSwitchSelect) quickSwitchSelect.value = poseId;
-
-    showPoseUI(poseId);
-    startCamera();
-    openPoseIntro(poseId);
+    navigatePage("workout", { poseId });
 }
 
 btnBackHome?.addEventListener("click", () => {
-    if (workoutView) workoutView.style.display = "none";
-    if (homeView) homeView.style.display = "flex";
-    leaveWorkoutCleanup();
+    history.back();
 });
 
 function leaveWorkoutCleanup() {
     stopCamera();
-    // 新增：返回首頁時，強制關閉並暫停教學影片
     closeTutorial();
     cancelCountdown();
 
@@ -391,8 +540,6 @@ function leaveWorkoutCleanup() {
 // ==========================================
 // 12. 初始化 MediaPipe
 // ==========================================
-// 新版將原第 12 節移至此處，於開啟鏡頭時才初始化模型。
-// 鏡頭與模型
 function initializePoseTracking() {
     if (pose && camera) return;
 
@@ -467,17 +614,14 @@ function showCameraError(err) {
 }
 
 // ==========================================
-// 8.教學影片
+// 8. 教學影片（靜音、同步偵測）
 // ==========================================
-// 新增：觀看教學時暫停語音與計時
 function isTutorialVisible() {
     return !!tutorialVideoContainer &&
         !tutorialVideoContainer.classList.contains("hidden-container");
 }
 
 function closeTutorial() {
-    const wasVisible = isTutorialVisible();
-
     if (tutorialVideoContainer) {
         tutorialVideoContainer.classList.add("hidden-container");
     }
@@ -487,37 +631,45 @@ function closeTutorial() {
     }
 
     if (btnTutorial) btnTutorial.textContent = "教學";
+}
 
-    if (wasVisible) {
-        stopSpeaking();
-        resetHold();
+function updateTutorialVideoSrc(poseId) {
+    if (!tutorialVideo) return;
+    const poseItem = POSE_DATABASE.find(
+        p => p.id.toLowerCase() === poseId.toLowerCase()
+    );
 
-        if (saveStatusDiv) saveStatusDiv.innerText = "";
-
-        showPoseUI(selectedPoseId);
+    if (poseItem?.videoUrl) {
+        const embedUrl = new URL(poseItem.videoUrl);
+        // 🌟 強制加上靜音 (mute=1) 與自動播放 (autoplay=1)
+        embedUrl.searchParams.set("autoplay", "1");
+        embedUrl.searchParams.set("mute", "1");
+        embedUrl.searchParams.set("playsinline", "1");
+        embedUrl.searchParams.set("rel", "0");
+        tutorialVideo.src = embedUrl.toString();
+    } else {
+        tutorialVideo.removeAttribute("src");
     }
 }
 
-// 1. 監聽下拉式選單的切換
 quickSwitchSelect?.addEventListener("change", e => {
-    // 新版直接使用選單值；HTML option value 須與資料庫 id 的大小寫一致。
     const poseId = e.target.value;
     selectedPoseId = poseId;
 
-    // 更新上方的標題
-    const poseItem = POSE_DATABASE.find(p => p.id === poseId);
+    const poseItem = POSE_DATABASE.find(p => p.id.toLowerCase() === poseId.toLowerCase());
     if (currentWorkoutTitle && poseItem) {
         currentWorkoutTitle.innerText = `${poseItem.title} 練習室`;
     }
 
-    // 如果教學影片正在播，切換動作時自動關閉
-    closeTutorial();
+    // 若教學面板處於展開狀態，同步切換教學影片
+    if (isTutorialVisible()) {
+        updateTutorialVideoSrc(poseId);
+    }
+
     showPoseUI(poseId);
-    // 重新呼叫倒數 3 秒的引導畫面，並進行切換
     openPoseIntro(poseId);
 });
 
-// 2. 監聽「教學」按鈕的點擊
 btnTutorial?.addEventListener("click", () => {
     if (!tutorialVideoContainer || !tutorialVideo) return;
 
@@ -527,7 +679,7 @@ btnTutorial?.addEventListener("click", () => {
     }
 
     const poseItem = POSE_DATABASE.find(
-        p => p.id === selectedPoseId
+        p => p.id.toLowerCase() === selectedPoseId.toLowerCase()
     );
 
     if (!poseItem?.videoUrl) {
@@ -535,36 +687,20 @@ btnTutorial?.addEventListener("click", () => {
         return;
     }
 
-    const embedUrl = new URL(poseItem.videoUrl);
-    embedUrl.searchParams.set("autoplay", "1");
-    embedUrl.searchParams.set("playsinline", "1");
-    embedUrl.searchParams.set("rel", "0");
-
+    updateTutorialVideoSrc(selectedPoseId);
     tutorialVideoContainer.classList.remove("hidden-container");
-
-    stopSpeaking();
-    resetHold();
-    setStatus("neutral");
-
     btnTutorial.textContent = "關閉教學";
-
-    if (saveStatusDiv) {
-        saveStatusDiv.innerText =
-            "觀看教學中，語音提示與計時已暫停";
-    }
-
-    tutorialVideo.src = embedUrl.toString();
+    // 🌟 不暫停語音與偵測，維持鏡頭運作
 });
 
 // ==========================================
 // 9. 彈窗與 3 秒倒數計時
 // ==========================================
-// 動作介紹與倒數
 function openPoseIntro(poseKey) {
     stopSpeaking();
     cancelCountdown();
 
-    const guide = POSE_DATABASE.find(p => p.id === poseKey);
+    const guide = POSE_DATABASE.find(p => p.id.toLowerCase() === poseKey.toLowerCase());
 
     if (!guide || !introModal) {
         startCountdownForPose(poseKey);
@@ -617,7 +753,7 @@ function cancelCountdown() {
 function startCountdownForPose(poseKey) {
     const overlay = document.getElementById("countdown-overlay");
     const numberDiv = document.getElementById("countdown-number");
-    const guide = POSE_DATABASE.find(p => p.id === poseKey);
+    const guide = POSE_DATABASE.find(p => p.id.toLowerCase() === poseKey.toLowerCase());
 
     if (!overlay || !numberDiv) {
         switchPose(poseKey);
@@ -652,8 +788,8 @@ function startCountdownForPose(poseKey) {
 function switchPose(poseName) {
     currentPoseMode = poseName;
     selectedPoseId = currentPoseMode;
+    
     canSave = true;
-
     resetHold();
 
     if (saveStatusDiv) saveStatusDiv.innerText = "";
@@ -662,47 +798,49 @@ function switchPose(poseName) {
 
 function showPoseUI(poseId) {
     setStatus("neutral");
+    const norm = poseId.toLowerCase();
 
-    if (treeInfo) {
-        treeInfo.style.display = poseId === "tree" ? "block" : "none";
-    }
+    if (treeInfo) treeInfo.style.display = norm === "tree" ? "block" : "none";
+    if (squatInfo) squatInfo.style.display = norm === "squat" ? "block" : "none";
+    if (raiseInfo) raiseInfo.style.display = norm === "raise" ? "block" : "none";
+    if (sideStretchInfo) sideStretchInfo.style.display = norm === "sidestretch" ? "block" : "none";
+    if (dancerInfo) dancerInfo.style.display = norm === "dancer" ? "block" : "none";
+    if (triangleInfo) triangleInfo.style.display = norm === "triangle" ? "block" : "none";
+    if (sideLungeInfo) {sideLungeInfo.style.display = norm === "sidelunge" ? "block" : "none";}
+    if (crossArmStretchInfo) {crossArmStretchInfo.style.display = norm === "crossarmstretch" ? "block" : "none";}
+    if (warrior2Info) {warrior2Info.style.display = norm === "warrior2" ? "block" : "none";}
 
-    if (squatInfo) {
-        squatInfo.style.display = poseId === "squat" ? "block" : "none";
-    }
-
-     if (raiseInfo) {
-        raiseInfo.style.display = poseId === "Raise" ? "block" : "none";
-    }
-
-    if (sideStretchInfo) {
-        sideStretchInfo.style.display =
-            poseId === "sideStretch" ? "block" : "none";
-    }
-
-    const poseItem = POSE_DATABASE.find(p => p.id === poseId);
+    const poseItem = POSE_DATABASE.find(p => p.id.toLowerCase() === norm);
 
     if (poseTitle) {
-        poseTitle.innerText =
-            `${poseItem ? poseItem.title : poseId} 偵測`;
+        poseTitle.innerText = `${poseItem ? poseItem.title : poseId} 偵測`;
     }
 
-    if (poseId === "tree") {
+    if (norm === "tree") {
         setText(armStatusDiv, "手部請舉過頭頂，或於胸前合十", "");
         setText(legStatusDiv, "請單腳站穩，另一腳曲膝抬高貼於腿側", "");
-    } else if (poseId === "squat") {
+    } else if (norm === "squat") {
         setText(squatStatusDiv, "請開始深蹲", "");
-    } else if (poseId === "Raise") {
+    } else if (norm === "raise") {
         setText(raiseStatusDiv, "請將雙臂向兩側抬起至肩膀高度", "");
-    }else if (poseId === "sideStretch") {
-    setText(raiseStatusDiv, "請正面站立，單手上舉，向另一側緩慢側彎", "");
+    } else if (norm === "sidestretch") {
+        setText(sideStretchStatusDiv, "請正面站立，單手上舉，向另一側緩慢側彎", "");
+    } else if (norm === "dancer") {
+        setText(dancerStatusDiv, "請站穩支撐腳，另一腳曲膝向後上方抬起並伸展前臂", "");
+    } else if (norm === "triangle") {
+        setText(triangleStatusDiv, "請雙腳張開打直，單手向下輕觸腳踝，另一手筆直上舉", "");
+    } else if (norm === "sidelunge") {
+        setText(sideLungeStatusDiv,"請正面站立，雙腳向左右分開，一側屈膝、另一側腿伸直","");
+    } else if (norm === "crossarmstretch") {
+        setText(crossArmStretchStatusDiv,"請將一手橫跨胸前，另一手彎曲扶住上臂附近","");
+    } else if (norm === "warrior2") {
+        setText(warrior2StatusDiv, "請雙腳大跨步，前膝彎曲、後腿打直，雙臂向兩側水平展開", "");
     }
 }
 
 // ==========================================
 // 10. 幾何運算與語音提示
 // ==========================================
-// 幾何運算
 function calculateAngle(a, b, c) {
     const W = canvasElement?.width || 800;
     const H = canvasElement?.height || 450;
@@ -724,9 +862,7 @@ function calculateAngle(a, b, c) {
     return angle;
 }
 
-// 語音：完整唸完一句，才播放下一句。
 function stopSpeaking() {
-    // 🌟 關鍵修正：離開練習室或切換引導畫面時，清除語音與佇列，避免殘留播放狀態。
     activeUtterance = null;
     speechQueue = [];
     frameHints = [];
@@ -739,7 +875,7 @@ function stopSpeaking() {
 }
 
 function speakNow(text) {
-    if (isTutorialVisible()) return;  //新增
+    // 🌟 即使打開教學影片，TTS 語音提示仍正常播放
     if (!("speechSynthesis" in window) || activeUtterance) return;
 
     const utterance = new SpeechSynthesisUtterance(text);
@@ -769,14 +905,12 @@ function speakNow(text) {
 }
 
 function speakHint(text, { priority = false } = {}) {
-    if (isTutorialVisible()) return;  // 新增
     if (!("speechSynthesis" in window)) return;
 
     if (activeUtterance?.text === text || speechQueue.includes(text)) {
         return;
     }
 
-    // 檢查冷卻時間，避免同時間狂念
     if (!priority) {
         const now = Date.now();
 
@@ -823,7 +957,6 @@ function flushHints() {
     if (candidates.length > 0) speakNow(candidates[0]);
 }
 
-// 狀態與保持時間
 function setStatus(state) {
     statusDisplay?.classList.toggle("error", state === "error");
     statusDisplay?.classList.toggle("perfect", state === "perfect");
@@ -839,6 +972,8 @@ function setText(el, text, color) {
 function resetHold() {
     perfectStartTime = 0;
     hasSavedThisRep = false;
+    sideLungeHoldSide = null;
+    crossArmStretchHoldSide = null;
 }
 
 function updateHold(isPerfect, poseNameChinese) {
@@ -849,7 +984,7 @@ function updateHold(isPerfect, poseNameChinese) {
 
     if (perfectStartTime === 0) {
         perfectStartTime = Date.now();
-        speakHint("很好，請保持"); // 🌟 補上這行語音
+        speakHint("很好，請保持");
     }
 
     const held = Date.now() - perfectStartTime;
@@ -863,8 +998,9 @@ function updateHold(isPerfect, poseNameChinese) {
 }
 
 // ==========================================
-// 11. AI 偵測主邏輯
+// 11. AI 動作分析演算
 // ==========================================
+
 // === 大樹式 ===
 function analyzeTree(lm) {
     const shoulderL = lm[11];
@@ -912,7 +1048,7 @@ function analyzeTree(lm) {
             );
 
             isLegError = true;
-            queueHint("支撐腳請伸直"); // 🌟 補上這行語音
+            queueHint("支撐腳請伸直");
         } else {
             setText(
                 legStatusDiv,
@@ -928,7 +1064,7 @@ function analyzeTree(lm) {
         );
 
         isLegError = true;
-        queueHint("請單腳站立，另一腳曲膝抬高貼於腿側"); // 🌟 補上這行語音
+        queueHint("請單腳站立，另一腳曲膝抬高貼於腿側");
     }
 
     const leftElbowAngle =
@@ -956,7 +1092,7 @@ function analyzeTree(lm) {
             );
 
             isArmError = true;
-            queueHint("雙手高舉時手肘請打直"); // 🌟 補上這行語音
+            queueHint("雙手高舉時手肘請打直");
         } else {
             setText(
                 armStatusDiv,
@@ -978,7 +1114,7 @@ function analyzeTree(lm) {
         );
 
         isArmError = true;
-        queueHint("手部請舉過頭頂，或於胸前合十"); // 🌟 補上這行語音
+        queueHint("手部請舉過頭頂，或於胸前合十");
     }
 
     const isPerfect = !isArmError && !isLegError;
@@ -996,7 +1132,6 @@ function analyzeTree(lm) {
 }
 
 // === 深蹲 ===
-// 🌟 避免單側被鏡頭遮擋：新版依關節可見度，選擇較清楚的一側。
 function pickBodySide(lm) {
     const visibility = indexes => indexes.reduce(
         (sum, index) => sum + (lm[index]?.visibility ?? 0),
@@ -1025,17 +1160,14 @@ function analyzeSquat(lm) {
     let state = "neutral";
     let isPerfect = false;
 
-    // 讓深蹲在尚未下蹲時，也有字幕及語音
     if (kneeAngle >= 140) {
         message = "臀部向後坐，慢慢開始深蹲";
         queueHint(message);
     }
 
-    // 🌟 偵測門檻：膝蓋角度小於 140 度時開始回饋（維持新版設定）。
     if (kneeAngle < 140) {
         if (kneeAngle > 110) {
             message = "再蹲低一點！";
-            // 🌟 使用警告文字色；未設定時採用 #c27803 暖色。
             color = "var(--warn-text, #c27803)";
             queueHint("再蹲低一點");
         } else if (hipAngle > 120) {
@@ -1065,7 +1197,7 @@ function analyzeSquat(lm) {
     }
 }
 
-// ==================== [3] 平舉 ====================
+// === 平舉 ===
 function analyzeRaise(lm) {
     const shoulderL = lm[11];
     const elbowL = lm[13];
@@ -1078,23 +1210,14 @@ function analyzeRaise(lm) {
     const hipL = lm[23];
     const hipR = lm[24];
 
-    // 1. 手肘伸直角度 (左 11-13-15, 右 12-14-16)
-    const leftElbowAngle =
-        calculateAngle(shoulderL, elbowL, wristL);
+    const leftElbowAngle = calculateAngle(shoulderL, elbowL, wristL);
+    const rightElbowAngle = calculateAngle(shoulderR, elbowR, wristR);
 
-    const rightElbowAngle =
-        calculateAngle(shoulderR, elbowR, wristR);
-
-    // 2. 手臂與軀幹抬起夾角 (左 23-11-13, 右 24-12-14)
-    const leftArmRaise =
-        calculateAngle(hipL, shoulderL, elbowL);
-
-    const rightArmRaise =
-        calculateAngle(hipR, shoulderR, elbowR);
+    const leftArmRaise = calculateAngle(hipL, shoulderL, elbowL);
+    const rightArmRaise = calculateAngle(hipR, shoulderR, elbowR);
 
     const messages = [];
 
-    // 檢測雙臂是否抬至肩膀高度（新版以 RAISE 設定判斷：65° ~ 115°）。
     if (
         leftArmRaise < RAISE.bothTooLow &&
         rightArmRaise < RAISE.bothTooLow
@@ -1115,7 +1238,6 @@ function analyzeRaise(lm) {
         }
     }
 
-    // 檢測手肘是否打直
     if (messages.length === 0) {
         if (leftElbowAngle < RAISE.elbowMin) {
             messages.push("左手手肘請盡量打直");
@@ -1126,7 +1248,6 @@ function analyzeRaise(lm) {
         }
     }
 
-    // 狀態判斷與語音回饋
     const isPerfect = messages.length === 0;
 
     if (!isPerfect) {
@@ -1139,8 +1260,6 @@ function analyzeRaise(lm) {
                 `)
                 .join("<br>");
         }
-
-        // 新版將錯誤訊息交由語音佇列，依冷卻時間與最近播放時間選擇提示。
         messages.forEach(queueHint);
     }
 
@@ -1148,7 +1267,6 @@ function analyzeRaise(lm) {
 
     const secondsLeft = updateHold(isPerfect, "平舉");
 
-    // 雙臂達到標準
     if (isPerfect && raiseStatusDiv) {
         raiseStatusDiv.innerHTML = secondsLeft > 0
             ? `<span style="color: var(--success-text, #17a35a); font-weight: bold;">PERFECT! 手臂維持平舉 ${secondsLeft} 秒...</span>`
@@ -1156,15 +1274,14 @@ function analyzeRaise(lm) {
     }
 }
 
-// === 〔4〕側腰拉伸：站姿、單手上舉 ===
+// === 側腰拉伸 ===
 function analyzeSideStretch(lm) {
     const visible = indexes => indexes.every(i => {
         const p = lm[i];
         return p && Number.isFinite(p.x) && Number.isFinite(p.y)
             && (p.visibility ?? 0) >= 0.5;
     });
-    
-// 明確指出哪些部位看不清楚
+
     const requiredPoints = [
         [11, "左肩"], [12, "右肩"],
         [23, "左髖"], [24, "右髖"],
@@ -1179,17 +1296,14 @@ function analyzeSideStretch(lm) {
     if (missingParts.length > 0) {
         setText(
             sideStretchStatusDiv,
-            `請往後腿，讓${missingParts.join("、")}完整入鏡`,
+            `請往後退，讓${missingParts.join("、")}完整入鏡`,
             COLOR_ERR
         );
 
         setStatus("neutral");
         updateHold(false, "側腰拉伸");
 
-        queueHint(
-            "請往後退，讓肩膀、髖部、膝蓋與雙腳完整入鏡"
-        );
-
+        queueHint("請往後退，讓肩膀、髖部、膝蓋與雙腳完整入鏡");
         return;
     }
 
@@ -1202,11 +1316,9 @@ function analyzeSideStretch(lm) {
     const hips = midpoint(lm[23], lm[24]);
     const ankles = midpoint(lm[27], lm[28]);
 
-    // 比較上半身與下半身的方向，估算側彎角度。
     const bendAngle = 180 - calculateAngle(shoulders, hips, ankles);
     const bendX = shoulders.x - hips.x;
 
-    // 檢查側彎相反側的手臂是否上舉、伸直。
     const raisedOuterArm = (s, e, w, h) => {
         if (!visible([s, e, w, h])) return false;
 
@@ -1227,9 +1339,9 @@ function analyzeSideStretch(lm) {
         messages.push("請站穩，雙膝自然伸直");
     }
 
-    if (bendAngle < 15) {
+    if (bendAngle < 25) {
         messages.push("請在舒適範圍內緩慢向側邊伸展");
-    } else if (bendAngle > 40) {
+    } else if (bendAngle > 55) {
         messages.push("請稍微回正一些");
     }
 
@@ -1257,9 +1369,497 @@ function analyzeSideStretch(lm) {
     }
 }
 
+// === 🌟 舞王式 (Dancer Pose) ===
+function analyzeDancer(lm) {
+    const shoulderL = lm[11];
+    const elbowL = lm[13];
+    const wristL = lm[15];
+
+    const shoulderR = lm[12];
+    const elbowR = lm[14];
+    const wristR = lm[16];
+
+    const hipL = lm[23];
+    const kneeL = lm[25];
+    const ankleL = lm[27];
+
+    const hipR = lm[24];
+    const kneeR = lm[26];
+    const ankleR = lm[28];
+
+    const leftKneeAngle = calculateAngle(hipL, kneeL, ankleL);
+    const rightKneeAngle = calculateAngle(hipR, kneeR, ankleR);
+
+    const isRightLegLifted = (rightKneeAngle < 135) && (ankleR.y < kneeR.y + 0.12);
+    const isLeftLegLifted = (leftKneeAngle < 135) && (ankleL.y < kneeL.y + 0.12);
+
+    const messages = [];
+
+    if (isRightLegLifted) {
+        if (leftKneeAngle < 150) {
+            messages.push("支撐腳（左腳）請打直站穩");
+        }
+        const leftArmStraight = calculateAngle(shoulderL, elbowL, wristL);
+        const leftArmRaise = calculateAngle(hipL, shoulderL, elbowL);
+        if (leftArmStraight < 135 || leftArmRaise < 45) {
+            messages.push("前手請向前上方延伸打直");
+        }
+    } else if (isLeftLegLifted) {
+        if (rightKneeAngle < 150) {
+            messages.push("支撐腳（右腳）請打直站穩");
+        }
+        const rightArmStraight = calculateAngle(shoulderR, elbowR, wristR);
+        const rightArmRaise = calculateAngle(hipR, shoulderR, elbowR);
+        if (rightArmStraight < 135 || rightArmRaise < 45) {
+            messages.push("前手請向前上方延伸打直");
+        }
+    } else {
+        messages.push("請單腳站穩，另一腳曲膝向後上方抬起");
+    }
+
+    const isPerfect = messages.length === 0;
+
+    if (!isPerfect) {
+        if (dancerStatusDiv) {
+            dancerStatusDiv.innerHTML = messages
+                .map(msg => `<span style="color: var(--error-text, #e8435a);">${msg}</span>`)
+                .join("<br>");
+        }
+        messages.forEach(queueHint);
+    }
+
+    setStatus(isPerfect ? "perfect" : "error");
+
+    const secondsLeft = updateHold(isPerfect, "舞王式");
+
+    if (isPerfect && dancerStatusDiv) {
+        dancerStatusDiv.innerHTML = secondsLeft > 0
+            ? `<span style="color: var(--success-text, #17a35a); font-weight: bold;">PERFECT! 維持優美舞王式 ${secondsLeft} 秒...</span>`
+            : `<span style="color: var(--success-text, #17a35a); font-weight: bold;">PERFECT! 舞王式完成！</span>`;
+    }
+}
+
+// === 三角式 (Triangle Pose) ===
+function analyzeTriangle(lm) {
+    const shoulderL = lm[11];
+    const elbowL = lm[13];
+    const wristL = lm[15];
+
+    const shoulderR = lm[12];
+    const elbowR = lm[14];
+    const wristR = lm[16];
+
+    const hipL = lm[23];
+    const kneeL = lm[25];
+    const ankleL = lm[27];
+
+    const hipR = lm[24];
+    const kneeR = lm[26];
+    const ankleR = lm[28];
+
+    const leftKneeAngle = calculateAngle(hipL, kneeL, ankleL);
+    const rightKneeAngle = calculateAngle(hipR, kneeR, ankleR);
+
+    const messages = [];
+
+    if (leftKneeAngle < 150 || rightKneeAngle < 150) {
+        messages.push("雙腿膝蓋請盡量打直勿微彎");
+    }
+
+    const isLeaningLeft = wristL.y > hipL.y && wristR.y < shoulderR.y;
+    const isLeaningRight = wristR.y > hipR.y && wristL.y < shoulderL.y;
+
+    if (!isLeaningLeft && !isLeaningRight) {
+        messages.push("請將上半身側傾，單手向下靠近腳踝，另一手向上延伸");
+    } else {
+        const upElbowAngle = isLeaningLeft 
+            ? calculateAngle(shoulderR, elbowR, wristR)
+            : calculateAngle(shoulderL, elbowL, wristL);
+
+        if (upElbowAngle < 140) {
+            messages.push("上方手臂請筆直向上伸展打直");
+        }
+    }
+
+    const isPerfect = messages.length === 0;
+
+    if (!isPerfect) {
+        if (triangleStatusDiv) {
+            triangleStatusDiv.innerHTML = messages
+                .map(msg => `<span style="color: var(--error-text, #e8435a);">${msg}</span>`)
+                .join("<br>");
+        }
+        messages.forEach(queueHint);
+    }
+
+    setStatus(isPerfect ? "perfect" : "error");
+
+    const secondsLeft = updateHold(isPerfect, "三角式");
+
+    if (isPerfect && triangleStatusDiv) {
+        triangleStatusDiv.innerHTML = secondsLeft > 0
+            ? `<span style="color: var(--success-text, #17a35a); font-weight: bold;">PERFECT! 保持三角式伸展 ${secondsLeft} 秒...</span>`
+            : `<span style="color: var(--success-text, #17a35a); font-weight: bold;">PERFECT! 三角式完成！</span>`;
+    }
+}
+    
+// === 側弓箭步：正面站姿，左右皆可 ===
+function analyzeSideLunge(lm) {
+    const requiredPoints = [
+        [11, "左肩"], [12, "右肩"],
+        [23, "左髖"], [24, "右髖"],
+        [25, "左膝"], [26, "右膝"],
+        [27, "左腳踝"], [28, "右腳踝"]
+    ];
+
+    const missingParts = requiredPoints
+        .filter(([i]) => {
+            const p = lm[i];
+
+            return !p
+                || !Number.isFinite(p.x)
+                || !Number.isFinite(p.y)
+                || p.x < 0 || p.x > 1
+                || p.y < 0 || p.y > 1
+                || (p.visibility ?? 0) < 0.5;
+        })
+        .map(([, name]) => name);
+
+    if (missingParts.length > 0) {
+        setText(
+            sideLungeStatusDiv,
+            `請往後退，讓${missingParts.join("、")}完整入鏡`,
+            COLOR_ERR
+        );
+
+        setStatus("neutral");
+        updateHold(false, "側弓箭步");
+
+        queueHint("請讓肩膀、髖部、膝蓋與雙腳完整入鏡");
+        return;
+    }
+
+    const W = canvasElement?.width || 800;
+    const H = canvasElement?.height || 450;
+
+    const midpoint = (a, b) => ({
+        x: (a.x + b.x) / 2,
+        y: (a.y + b.y) / 2
+    });
+
+    const distance = (a, b) =>
+        Math.hypot(
+            (a.x - b.x) * W,
+            (a.y - b.y) * H
+        );
+
+    const shoulders = midpoint(lm[11], lm[12]);
+    const hips = midpoint(lm[23], lm[24]);
+    const ankles = midpoint(lm[27], lm[28]);
+
+    const leftKneeAngle =
+        calculateAngle(lm[23], lm[25], lm[27]);
+
+    const rightKneeAngle =
+        calculateAngle(lm[24], lm[26], lm[28]);
+
+    const leftBent = leftKneeAngle <= rightKneeAngle;
+    const bentSide = leftBent ? "左" : "右";
+
+    const bentAngle =
+        leftBent ? leftKneeAngle : rightKneeAngle;
+
+    const straightAngle =
+        leftBent ? rightKneeAngle : leftKneeAngle;
+
+    const bentAnkle = leftBent ? lm[27] : lm[28];
+
+    const legLength = (
+        distance(lm[23], lm[25]) +
+        distance(lm[25], lm[27]) +
+        distance(lm[24], lm[26]) +
+        distance(lm[26], lm[28])
+    ) / 2;
+
+    const stanceWidth =
+        Math.abs(lm[27].x - lm[28].x) * W;
+
+    const hipShiftRatio =
+        (hips.x - ankles.x) * W *
+        Math.sign(bentAnkle.x - ankles.x) /
+        Math.max(stanceWidth, 1);
+
+    const torsoTilt = Math.atan2(
+        Math.abs(shoulders.x - hips.x) * W,
+        (hips.y - shoulders.y) * H
+    ) * 180 / Math.PI;
+
+    const messages = [];
+
+    if (shoulders.y >= hips.y || hips.y >= ankles.y) {
+        messages.push("請正面站立，讓全身完整入鏡");
+    }
+
+    if (stanceWidth < legLength * 0.85) {
+        messages.push("請將雙腳向左右分開一些");
+    }
+
+    if (
+        Math.abs(lm[27].y - lm[28].y) * H >
+        legLength * 0.2
+    ) {
+        messages.push("請正面朝向鏡頭，讓雙腳都站在地面");
+    }
+
+    if (bentAngle > 145) {
+        messages.push("請在舒適範圍內，將一側膝蓋再彎一些");
+    } else if (bentAngle < 110) {
+        messages.push("請稍微抬高臀部，減少屈膝幅度");
+    }
+
+    if (straightAngle < 155) {
+        messages.push("請將另一側腿自然伸直");
+    }
+
+    if (hipShiftRatio < 0.08) {
+        messages.push("請將重心移向屈膝側");
+    }
+
+    if (torsoTilt > 35) {
+        messages.push("請保持上半身穩定，避免過度向側邊歪斜");
+    }
+
+    const isPerfect = messages.length === 0;
+
+    if (isPerfect && sideLungeHoldSide !== bentSide) {
+        resetHold();
+        sideLungeHoldSide = bentSide;
+    }
+
+    setStatus(isPerfect ? "perfect" : "error");
+
+    const secondsLeft = updateHold(isPerfect, "側弓箭步");
+
+    if (isPerfect) {
+        setText(
+            sideLungeStatusDiv,
+            secondsLeft > 0
+                ? `PERFECT！${bentSide}腿屈膝，請維持 ${secondsLeft} 秒...`
+                : "PERFECT！側弓箭步完成！",
+            COLOR_OK
+        );
+    } else {
+        setText(
+            sideLungeStatusDiv,
+            messages.join("\n"),
+            COLOR_ERR
+        );
+
+        messages.forEach(queueHint);
+    }
+}
+
+// === 站立十字臂拉伸：僅判定上半身 ===
+function analyzeCrossArmStretch(lm) {
+    const poseName = "站立十字臂拉伸";
+
+    const visible = i => {
+        const p = lm?.[i];
+
+        return p
+            && Number.isFinite(p.x)
+            && Number.isFinite(p.y)
+            && p.x >= 0 && p.x <= 1
+            && p.y >= 0 && p.y <= 1
+            && (p.visibility ?? 0) >= 0.5;
+    };
+
+    const pauseDetection = message => {
+        setText(crossArmStretchStatusDiv, message, COLOR_ERR);
+        setStatus("neutral");
+        updateHold(false, poseName);
+        queueHint(message);
+    };
+
+    if (!visible(11) || !visible(12)) {
+        pauseDetection("請讓雙肩清楚入鏡");
+        return;
+    }
+
+    const W = canvasElement?.width || 800;
+    const shoulderDelta = lm[12].x - lm[11].x;
+
+    if (Math.abs(shoulderDelta) * W < 1) {
+        pauseDetection("請正面朝向鏡頭，讓雙肩清楚分開");
+        return;
+    }
+
+    const leftToRight = Math.sign(shoulderDelta);
+    const leftDetectable = visible(15) && visible(14);
+    const rightDetectable = visible(16) && visible(13);
+
+    if (!leftDetectable && !rightDetectable) {
+        pauseDetection(
+            "請讓左手腕與右手肘，或右手腕與左手肘清楚入鏡"
+        );
+        return;
+    }
+
+    const leftCorrect = leftDetectable
+        && (lm[15].x - lm[14].x) * leftToRight > 0;
+
+    const rightCorrect = rightDetectable
+        && (lm[16].x - lm[13].x) * -leftToRight > 0;
+
+    const correctSides = [];
+
+    if (leftCorrect) correctSides.push("左");
+    if (rightCorrect) correctSides.push("右");
+
+    const selectedSide = correctSides.includes(
+        crossArmStretchHoldSide
+    )
+        ? crossArmStretchHoldSide
+        : correctSides[0];
+
+    const isPerfect = Boolean(selectedSide);
+
+    if (
+        isPerfect
+        && crossArmStretchHoldSide !== selectedSide
+    ) {
+        resetHold();
+        crossArmStretchHoldSide = selectedSide;
+    }
+
+    setStatus(isPerfect ? "perfect" : "error");
+
+    const secondsLeft = updateHold(isPerfect, poseName);
+
+    if (isPerfect) {
+        setText(
+            crossArmStretchStatusDiv,
+            secondsLeft > 0
+                ? `PERFECT！拉伸${selectedSide}臂，請維持 ${secondsLeft} 秒...`
+                : "PERFECT！站立十字臂拉伸完成！",
+            COLOR_OK
+        );
+    } else {
+        const message =
+            "請將左手腕伸過右手肘外側，或將右手腕伸過左手肘外側";
+
+        setText(
+            crossArmStretchStatusDiv,
+            message,
+            COLOR_ERR
+        );
+
+        queueHint(message);
+    }
+}
+
+// === 英雄二式 (Warrior II) ===
+function analyzeWarrior2(lm) {
+    const hipL = lm[23], kneeL = lm[25], ankleL = lm[27];
+    const hipR = lm[24], kneeR = lm[26], ankleR = lm[28];
+    const shoulderL = lm[11], elbowL = lm[13], wristL = lm[15];
+    const shoulderR = lm[12], elbowR = lm[14], wristR = lm[16];
+
+    const leftKneeAngle = calculateAngle(hipL, kneeL, ankleL);
+    const rightKneeAngle = calculateAngle(hipR, kneeR, ankleR);
+
+    const isLeftFront = leftKneeAngle < 125 && rightKneeAngle > 145;
+    const isRightFront = rightKneeAngle < 125 && leftKneeAngle > 145;
+
+    const messages = [];
+
+    if (!isLeftFront && !isRightFront) {
+        messages.push("請將雙腳大步跨開：前腳屈膝（約90度）、後腳打直");
+    } else {
+        const bentAngle = isLeftFront ? leftKneeAngle : rightKneeAngle;
+        const straightAngle = isLeftFront ? rightKneeAngle : leftKneeAngle;
+
+        if (bentAngle < 115) {
+            messages.push("前膝彎曲過多，請稍微抬高重心避免膝蓋受壓");
+        } else if (bentAngle > 140) {
+            messages.push("前腳膝蓋請再蹲低一些，靠近 90 度");
+        }
+
+        if (straightAngle < 145) {
+            messages.push("後腳請盡量伸直打穩");
+        }
+    }
+
+    const armRaiseL = calculateAngle(hipL, shoulderL, elbowL);
+    const armRaiseR = calculateAngle(hipR, shoulderR, elbowR);
+    const elbowStraightL = calculateAngle(shoulderL, elbowL, wristL);
+    const elbowStraightR = calculateAngle(shoulderR, elbowR, wristR);
+
+    if (armRaiseL < 65 || armRaiseR < 65) {
+        messages.push("雙臂請向前後兩側抬起，與地面平行");
+    } else if (armRaiseL > 115 || armRaiseR > 115) {
+        messages.push("手臂抬太高了，保持水平即可");
+    }
+
+    if (elbowStraightL < 135 || elbowStraightR < 135) {
+        messages.push("雙手手肘請盡量打直延伸");
+    }
+
+    const isPerfect = messages.length === 0;
+
+    if (!isPerfect) {
+        if (warrior2StatusDiv) {
+            warrior2StatusDiv.innerHTML = messages
+                .map(msg => `<span style="color: var(--error-text, #e8435a);">${msg}</span>`)
+                .join("<br>");
+        }
+        messages.forEach(queueHint);
+    }
+
+    setStatus(isPerfect ? "perfect" : "error");
+
+    const secondsLeft = updateHold(isPerfect, "英雄二式");
+
+    if (isPerfect && warrior2StatusDiv) {
+        warrior2StatusDiv.innerHTML = secondsLeft > 0
+            ? `<span style="color: var(--success-text, #17a35a); font-weight: bold;">PERFECT! 維持穩固英雄二式 ${secondsLeft} 秒...</span>`
+            : `<span style="color: var(--success-text, #17a35a); font-weight: bold;">PERFECT! 英雄二式完成！</span>`;
+    }
+}
+
 // AI 偵測主迴圈
+function drawPoseForCurrentMode(lm, preview = false) {
+    const upperBodyOnly =
+        selectedPoseId.toLowerCase() === "crossarmstretch";
+
+    const connections = upperBodyOnly
+        ? [
+            [11, 12],
+            [11, 13], [13, 15],
+            [12, 14], [14, 16]
+        ]
+        : POSE_CONNECTIONS;
+
+    const points = upperBodyOnly
+        ? [11, 12, 13, 14, 15, 16]
+            .map(i => lm[i])
+            .filter(Boolean)
+        : lm;
+
+    drawConnectors(canvasCtx, lm, connections, {
+        color: preview ? "#7f8c8d" : "#00FF00",
+        lineWidth: preview ? 2 : 4
+    });
+
+    drawLandmarks(canvasCtx, points, {
+        color: preview ? "#bdc3c7" : "#FF0000",
+        lineWidth: preview ? 1 : 2
+    });
+}
+
 function onResults(results) {
-    if (!workoutView || workoutView.style.display === "none") return;  // 避免返回首頁後繼續觸發提示
+    if (!workoutView || workoutView.style.display === "none") return;
+
     if (loadingDiv && loadingDiv.style.display !== "none") {
         loadingDiv.style.display = "none";
     }
@@ -1267,6 +1867,7 @@ function onResults(results) {
     if (!canvasCtx || !canvasElement) return;
 
     canvasCtx.save();
+
     canvasCtx.clearRect(
         0,
         0,
@@ -1282,6 +1883,26 @@ function onResults(results) {
         canvasElement.height
     );
 
+    const landmarks = results.poseLandmarks;
+    const mode = currentPoseMode.toLowerCase();
+
+    const upperBodyOnly =
+        selectedPoseId.toLowerCase() === "crossarmstretch";
+
+    const connections = upperBodyOnly
+        ? [
+            [11, 12],
+            [11, 13], [13, 15],
+            [12, 14], [14, 16]
+        ]
+        : POSE_CONNECTIONS;
+
+    const points = upperBodyOnly && landmarks
+        ? [11, 12, 13, 14, 15, 16]
+            .map(i => landmarks[i])
+            .filter(Boolean)
+        : landmarks;
+
     const countdownOverlay =
         document.getElementById("countdown-overlay");
 
@@ -1289,20 +1910,21 @@ function onResults(results) {
         countdownOverlay &&
         countdownOverlay.style.display === "flex";
 
-    if (isIntroActive || isCountdownActive || isTutorialVisible()) {
+    // 🌟 移除 isTutorialVisible() 檢查，讓教學影片開啟時仍可同步偵測與計時
+    if (isIntroActive || isCountdownActive) {
         frameHints = [];
 
-        if (results.poseLandmarks) {
+        if (landmarks) {
             drawConnectors(
                 canvasCtx,
-                results.poseLandmarks,
-                POSE_CONNECTIONS,
+                landmarks,
+                connections,
                 { color: "#7f8c8d", lineWidth: 2 }
             );
 
             drawLandmarks(
                 canvasCtx,
-                results.poseLandmarks,
+                points,
                 { color: "#bdc3c7", lineWidth: 1 }
             );
         }
@@ -1311,61 +1933,87 @@ function onResults(results) {
         return;
     }
 
-    if (results.poseLandmarks) {
+    if (landmarks) {
         drawConnectors(
             canvasCtx,
-            results.poseLandmarks,
-            POSE_CONNECTIONS,
+            landmarks,
+            connections,
             { color: "#00FF00", lineWidth: 4 }
         );
 
         drawLandmarks(
             canvasCtx,
-            results.poseLandmarks,
+            points,
             { color: "#FF0000", lineWidth: 2 }
         );
 
         try {
-            const landmarks = results.poseLandmarks;
-
-            switch (currentPoseMode) {
+            switch (mode) {
                 case "tree":
                     analyzeTree(landmarks);
                     break;
+
                 case "squat":
                     analyzeSquat(landmarks);
                     break;
-                case "Raise":
+
+                case "raise":
                     analyzeRaise(landmarks);
                     break;
-                case "sideStretch":
+
+                case "sidestretch":
                     analyzeSideStretch(landmarks);
+                    break;
+
+                case "sidelunge":
+                    analyzeSideLunge(landmarks);
+                    break;
+
+                case "crossarmstretch":
+                    analyzeCrossArmStretch(landmarks);
+                    break;
+
+                case "dancer":
+                    analyzeDancer(landmarks);
+                    break;
+
+                case "triangle":
+                    analyzeTriangle(landmarks);
+                    break;
+
+                case "warrior2":
+                    analyzeWarrior2(landmarks);
                     break;
             }
         } catch (error) {
             console.warn("Pose processing error:", error);
         }
     } else {
-    resetHold();
-    setStatus("neutral");
+        resetHold();
+        setStatus("neutral");
 
-    // 「完全沒偵測到身體」時的提示
-    const message =
-        "尚未偵測到身體，請站到鏡頭中央並讓全身入鏡";
+        const message = mode === "crossarmstretch"
+            ? "尚未偵測到上半身，請讓雙肩、手肘與手腕完整入鏡"
+            : "尚未偵測到身體，請站到鏡頭中央並讓全身入鏡";
 
-    const outputs = {
-        tree: [armStatusDiv, legStatusDiv],
-        squat: [squatStatusDiv],
-        Raise: [raiseStatusDiv],
-        sideStretch: [sideStretchStatusDiv]
-    };
+        const outputs = {
+            tree: [armStatusDiv, legStatusDiv],
+            squat: [squatStatusDiv],
+            raise: [raiseStatusDiv],
+            sidestretch: [sideStretchStatusDiv],
+            sidelunge: [sideLungeStatusDiv],
+            crossarmstretch: [crossArmStretchStatusDiv],
+            dancer: [dancerStatusDiv],
+            triangle: [triangleStatusDiv],
+            warrior2: [warrior2StatusDiv]
+        };
 
-    (outputs[currentPoseMode] || []).forEach(el => {
-        setText(el, message, "");
-    });
+        (outputs[mode] || []).forEach(el => {
+            setText(el, message, "");
+        });
 
-    queueHint(message);
-}
+        queueHint(message);
+    }
 
     flushHints();
     canvasCtx.restore();
@@ -1376,22 +2024,16 @@ function handlePoseSuccess(poseNameChinese) {
     hasSavedThisRep = true;
 
     if (saveStatusDiv) {
-        saveStatusDiv.innerText =
-            `🌟 完美${poseNameChinese}！已記錄！`;
-
+        saveStatusDiv.innerText = `🌟 完美${poseNameChinese}！已記錄！`;
         saveStatusDiv.style.color = COLOR_OK;
     }
 
-    speakHint(
-        `太棒了！${poseNameChinese}完成！`,
-        { priority: true }
-    );
+    speakHint(`太棒了！${poseNameChinese}完成！`, { priority: true });
 }
 
 // ==========================================
 // 13. 資料庫儲存與查詢核心
 // ==========================================
-// 練習紀錄與積分
 async function saveDailyRecord(poseType, status) {
     if (!currentUser || !canSave) return;
 
@@ -1447,8 +2089,6 @@ async function uploadScore(points) {
     }
 }
 
-// 個人中心與面板
-// 關閉所有抽屜面板
 function closeAllPanels() {
     if (profileContainer) profileContainer.style.display = "none";
     if (favoritesContainer) favoritesContainer.style.display = "none";
@@ -1492,7 +2132,6 @@ async function loadProfileData() {
     if (!currentUser) return;
 
     const profileUser = currentUser;
-
     void loadCheckInCalendar();
 
     const nameEl = document.getElementById("profile-name");
@@ -1515,7 +2154,6 @@ async function loadProfileData() {
         avatarEl.src = profileUser.photoURL || AVATAR_FALLBACK;
     }
 
-    // 1. 讀取總積分與段位
     try {
         const userLeaderboardRef = doc(
             db,
@@ -1558,12 +2196,10 @@ async function loadProfileData() {
         }
     } catch (error) {
         if (currentUser?.uid !== profileUser.uid) return;
-
         console.error("讀取個人積分失敗", error);
         if (rankEl) rankEl.innerText = "🌱 瑜珈新手";
     }
 
-    // 2. 讀取練習天數、Perfect次數（新版動作偏好統計改由「我的最愛」長條圖顯示）
     try {
         const historyRef = collection(
             db,
@@ -1888,7 +2524,6 @@ document.getElementById("checkin-refresh-btn")
 // ==========================================
 // 15. 我的最愛與排行榜資料讀取
 // ==========================================
-// 我的最愛
 async function loadFavoritesData() {
     const summary = document.getElementById("favorites-summary");
     const listContainer = document.getElementById("favorites-list");
@@ -1898,7 +2533,6 @@ async function loadFavoritesData() {
         if (summary) {
             summary.textContent = "請先登入，查看你的動作累計次數。";
         }
-
         return;
     }
 
@@ -1929,9 +2563,7 @@ async function loadFavoritesData() {
     }
 
     try {
-        const querySnapshot = await withUiTimeout(
-            getDocs(historyRef)
-        );
+        const querySnapshot = await withUiTimeout(getDocs(historyRef));
 
         if (!isCurrentRequest()) return;
 
@@ -1970,11 +2602,7 @@ async function loadFavoritesData() {
         try {
             renderFavoritesChart(poseCounts);
         } catch (error) {
-            console.warn(
-                "圖表暫時無法顯示，仍可查看動作次數",
-                error
-            );
-
+            console.warn("圖表暫時無法顯示，仍可查看動作次數", error);
             if (chartCard) chartCard.hidden = true;
         }
     } catch (error) {
@@ -1983,8 +2611,7 @@ async function loadFavoritesData() {
         if (!isCurrentRequest()) return;
 
         if (summary) {
-            summary.textContent =
-                "暫時無法載入我的最愛，請按「重新整理」重試。";
+            summary.textContent = "暫時無法載入我的最愛，請按「重新整理」重試。";
         }
     }
 }
@@ -2004,12 +2631,16 @@ function renderFavoritesChart(poseCounts) {
 
     if (favoritesChart) favoritesChart.destroy();
 
-    // 淺紫、淺天藍、薄荷青
     const colors = {
         "大樹式": "#a29bfe",
         "深蹲": "#74b9ff",
         "平舉": "#81ecec",
-        "側腰拉伸": "#fab1a0"
+        "側腰拉伸": "#fab1a0",
+        "舞王式": "#fd79a8",
+        "三角式": "#ffeaa7",
+        "側弓箭步": "#55efc4",
+        "站立十字臂拉伸": "#a3cb38",
+        "英雄二式": "#ff7675"
     };
 
     favoritesChart = new Chart(ctx, {
@@ -2020,7 +2651,7 @@ function renderFavoritesChart(poseCounts) {
                 label: "Perfect 次數",
                 data: poseCounts.map(item => item.count),
                 backgroundColor: poseCounts.map(
-                    item => colors[item.title]
+                    item => colors[item.title] || "#a29bfe"
                 ),
                 borderRadius: 6
             }]
@@ -2029,13 +2660,10 @@ function renderFavoritesChart(poseCounts) {
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-                legend: {
-                    display: false
-                },
+                legend: { display: false },
                 tooltip: {
                     callbacks: {
-                        label: context =>
-                            `${context.parsed.y} 次 Perfect`
+                        label: context => `${context.parsed.y} 次 Perfect`
                     }
                 }
             },
@@ -2043,9 +2671,7 @@ function renderFavoritesChart(poseCounts) {
                 y: {
                     beginAtZero: true,
                     suggestedMax: 1,
-                    ticks: {
-                        precision: 0
-                    },
+                    ticks: { precision: 0 },
                     title: {
                         display: true,
                         text: "Perfect 次數"
@@ -2116,64 +2742,147 @@ async function loadLeaderboardData() {
     }
 }
 
-// 面板按鈕
-// 抽屜按鈕切換事件綁定
+// 面板按鈕事件綁定
 btnProfile?.addEventListener("click", () => {
-    toggleDashboardPanel(
-        profileContainer,
-        btnProfile,
-        loadProfileData // 🌟 點開時立刻向 Firebase 撈取數據
-    );
+    toggleDashboardPanel(profileContainer, btnProfile, loadProfileData);
 });
 
 toggleFavoritesBtn?.addEventListener("click", () => {
-    toggleDashboardPanel(
-        favoritesContainer,
-        toggleFavoritesBtn,
-        loadFavoritesData // 🌟 點開時加載「我的最愛」的歷史累計紀錄
-    );
+    toggleDashboardPanel(favoritesContainer, toggleFavoritesBtn, loadFavoritesData);
 });
 
 toggleLeaderboardBtn?.addEventListener("click", () => {
-    toggleDashboardPanel(
-        leaderboardContainer,
-        toggleLeaderboardBtn,
-        loadLeaderboardData // 🌟 點開時加載排行榜
-    );
+    toggleDashboardPanel(leaderboardContainer, toggleLeaderboardBtn, loadLeaderboardData);
 });
 
-document.getElementById("favorites-close-btn")
-    ?.addEventListener("click", closeAllPanels);
+document.getElementById("favorites-close-btn")?.addEventListener("click", closeAllPanels);
+document.getElementById("favorites-refresh-btn")?.addEventListener("click", () => {
+    void loadFavoritesData();
+});
 
-document.getElementById("favorites-refresh-btn")
-    ?.addEventListener("click", () => {
-        void loadFavoritesData();
-    });
 // ==========================================
-// 🌟 16. 郵件提醒功能模組 (EmailJS)
+// 🌟 16. 雙郵件排程模組：1. 運動提醒信 ＋ 2. 晚間今日紀錄信 (EmailJS)
 // ==========================================
-
-// ⚠️ 請填入你從 EmailJS 複製的三個代碼：
 const EMAILJS_PUBLIC_KEY = "xfPxgJEpZ-Ur7Tq7e";
 const EMAILJS_SERVICE_ID = "service_k67ijnj";
 const EMAILJS_TEMPLATE_ID = "template_he8ob63";
 
-// 初始化套件
-if (typeof emailjs !== 'undefined') {
+if (typeof emailjs !== "undefined") {
     emailjs.init(EMAILJS_PUBLIC_KEY);
 }
 
-// 取得彈窗與按鈕元素
-const btnEmailRemind = document.getElementById('btn-email-remind');
-const emailModal = document.getElementById('email-modal');
-const btnCloseEmailModal = document.getElementById('btn-close-email-modal');
-const remindEmailInput = document.getElementById('remind-email-input');
-const remindTimeInput = document.getElementById('remind-time-input');
-const btnSendTestEmail = document.getElementById('btn-send-test-email');
-const btnSaveRemind = document.getElementById('btn-save-remind');
+const btnEmailRemind = document.getElementById("btn-email-remind");
+const emailModal = document.getElementById("email-modal");
+const btnCloseEmailModal = document.getElementById("btn-close-email-modal");
+const remindEmailInput = document.getElementById("remind-email-input");
+const remindTimeInput = document.getElementById("remind-time-input");
+const summaryTimeInput = document.getElementById("summary-time-input");
+const btnSendTestEmail = document.getElementById("btn-send-test-email");
+const btnSendTestSummary = document.getElementById("btn-send-test-summary");
+const btnSaveRemind = document.getElementById("btn-save-remind");
 
-// 1. 點擊導覽列「✉️ 提醒信」按鈕打開彈窗
-btnEmailRemind?.addEventListener('click', async () => {
+function getTodayRecordDateStr() {
+    return new Date()
+        .toLocaleDateString("zh-TW")
+        .replace(/\//g, "-");
+}
+
+// 🌟 第一封信：催促開始使用系統的提醒信
+async function sendWorkoutReminder(user) {
+    if (!user?.email) return false;
+    try {
+        const templateParams = {
+            to_email: user.email,
+            user_name: user.displayName || "瑜珈夥伴",
+            message: "今天還沒練習瑜珈喔！打開鏡頭練習 5 分鐘，保持身心平衡吧！",
+            card_content: `
+                <div style="font-weight: 700; font-size: 14px; color: #8c7ae6; margin-bottom: 6px;">
+                    💡 今日瑜珈伸展小提醒
+                </div>
+                <div style="font-size: 13px; color: #747d8c; line-height: 1.6;">
+                    放下手邊工作，深吸一口氣，打開鏡頭完成「大樹式」或「深蹲」，點亮今天的練習日曆吧！
+                </div>
+            `
+        };
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
+        return true;
+    } catch (error) {
+        console.error("寄送運動提醒信失敗:", error);
+        return false;
+    }
+}
+
+// 🌟 第二封信：晚間統計今日完成進度 HTML 成績單
+async function buildTodayProgressHtml(userId) {
+    const todayStr = getTodayRecordDateStr();
+    const historyRef = collection(db, "users", userId, "history");
+    const snapshot = await getDocs(historyRef);
+
+    const poseCounter = new Map();
+    let totalPerfectToday = 0;
+
+    snapshot.forEach(docSnap => {
+        const data = docSnap.data();
+        if (data.date === todayStr && data.status === "Perfect") {
+            const poseName = normalizePoseName(data.lastPose || "未知動作");
+            poseCounter.set(poseName, (poseCounter.get(poseName) || 0) + 1);
+            totalPerfectToday++;
+        }
+    });
+
+    if (totalPerfectToday === 0) {
+        return {
+            messageHtml: `這是你 <strong>${todayStr}</strong> 的晚間練習進度結算：今天尚未累積任何 Perfect 動作紀錄喔！`,
+            cardHtml: `
+                <div style="font-weight: 700; font-size: 14px; color: #8c7ae6; margin-bottom: 6px;">
+                    🌙 今日練習明細 (${todayStr})
+                </div>
+                <div style="font-size: 13px; color: #747d8c; line-height: 1.6;">
+                    今日完成數：<strong>0 次</strong><br>
+                    明天記得找個空檔上線伸展 5 分鐘，累積你的瑜珈能量！
+                </div>
+            `
+        };
+    }
+
+    const earnedPoints = totalPerfectToday * 10;
+    const listItemsHtml = Array.from(poseCounter.entries())
+        .map(([poseName, count]) => `<li style="margin-bottom: 4px;"><strong>${escapeHtml(poseName)}</strong>：完成 ${count} 次 Perfect</li>`)
+        .join("");
+
+    return {
+        messageHtml: `辛苦了！這是你 <strong>${todayStr}</strong> 的晚間進度結算，今天總共完成了 <strong style="color: #5f27cd;">${totalPerfectToday} 次 Perfect</strong> 動作，共獲得 <strong style="color: #e056fd;">${earnedPoints} 積分</strong>！`,
+        cardHtml: `
+            <div style="font-weight: 700; font-size: 14px; color: #8c7ae6; margin-bottom: 8px;">
+                🏆 今日完成動作明細 (${todayStr})
+            </div>
+            <ul style="margin: 0; padding-left: 20px; font-size: 13.5px; color: #57606f; line-height: 1.7;">
+                ${listItemsHtml}
+            </ul>
+        `
+    };
+}
+
+async function sendDailySummaryReport(user) {
+    if (!user?.email) return false;
+    try {
+        const report = await buildTodayProgressHtml(user.uid);
+        const templateParams = {
+            to_email: user.email,
+            user_name: user.displayName || "瑜珈夥伴",
+            message: report.messageHtml,
+            card_content: report.cardHtml
+        };
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
+        return true;
+    } catch (error) {
+        console.error("寄送晚間今日紀錄失敗:", error);
+        return false;
+    }
+}
+
+// 開啟彈窗並載入資料庫中儲存的兩個時間
+btnEmailRemind?.addEventListener("click", async () => {
     if (!currentUser) {
         alert("請先登入帳號！");
         return;
@@ -2181,99 +2890,121 @@ btnEmailRemind?.addEventListener('click', async () => {
 
     if (remindEmailInput) remindEmailInput.value = currentUser.email || "";
 
-    // 嘗試從 Firebase 讀取之前設定過的時間
     try {
         const userPrefRef = doc(db, "users", currentUser.uid);
         const docSnap = await getDoc(userPrefRef);
-        if (docSnap.exists() && docSnap.data().remindTime) {
-            remindTimeInput.value = docSnap.data().remindTime;
+        if (docSnap.exists()) {
+            const data = docSnap.data();
+            if (data.remindTime && remindTimeInput) remindTimeInput.value = data.remindTime;
+            if (data.summaryTime && summaryTimeInput) summaryTimeInput.value = data.summaryTime;
         }
     } catch (e) {
         console.warn("讀取時間偏好失敗:", e);
     }
 
-    if (emailModal) emailModal.style.display = 'flex';
+    if (emailModal) emailModal.style.display = "flex";
 });
 
-// 2. 點擊「關閉」隱藏彈窗
-btnCloseEmailModal?.addEventListener('click', () => {
-    if (emailModal) emailModal.style.display = 'none';
+btnCloseEmailModal?.addEventListener("click", () => {
+    if (emailModal) emailModal.style.display = "none";
 });
 
-// 3. 發送信件核心函式
-async function sendWorkoutReminder(targetEmail, userName) {
-    try {
-        const templateParams = {
-            to_email: targetEmail,
-            user_name: userName || "瑜珈夥伴",
-            message: "今天還沒練習瑜珈喔！打開鏡頭練習 5 分鐘，保持身心平衡吧！"
-        };
-
-        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
-        return true;
-    } catch (error) {
-        console.error("寄送信件失敗:", error);
-        return false;
-    }
-}
-
-// 4. 點擊「立即寄送測試信」按鈕
-btnSendTestEmail?.addEventListener('click', async () => {
-    if (!currentUser || !currentUser.email) {
-        alert("無法讀取信箱，請確認是否已登入！");
-        return;
-    }
-
+// 測試第一封：運動提醒信
+btnSendTestEmail?.addEventListener("click", async () => {
+    if (!currentUser?.email) return;
     btnSendTestEmail.innerText = "寄送中...";
     btnSendTestEmail.disabled = true;
 
-    const isSuccess = await sendWorkoutReminder(currentUser.email, currentUser.displayName);
+    const ok = await sendWorkoutReminder(currentUser);
 
-    btnSendTestEmail.innerText = "立即寄送測試信";
+    btnSendTestEmail.innerText = "測試提醒信";
     btnSendTestEmail.disabled = false;
-
-    if (isSuccess) {
-        alert("測試信已寄出！請至信箱確認（若沒看到可檢查垃圾郵件匣）。");
-    } else {
-        alert("寄送失敗，請確認你的 EmailJS 三個金鑰是否填寫正確！");
-    }
+    alert(ok ? "第一封「運動提醒測試信」已寄出！" : "寄送失敗，請檢查 EmailJS 設定。");
 });
 
-// 5. 點擊「儲存設定」按鈕（記錄到 Firebase）
-btnSaveRemind?.addEventListener('click', async () => {
+// 測試第二封：晚間今日紀錄信
+btnSendTestSummary?.addEventListener("click", async () => {
+    if (!currentUser?.email) return;
+    btnSendTestSummary.innerText = "統計寄送中...";
+    btnSendTestSummary.disabled = true;
+
+    const ok = await sendDailySummaryReport(currentUser);
+
+    btnSendTestSummary.innerText = "測試今日紀錄信";
+    btnSendTestSummary.disabled = false;
+    alert(ok ? "第二封「晚間今日紀錄測試信」已寄出！" : "寄送失敗，請檢查 EmailJS 設定。");
+});
+
+// 儲存兩個時間設定到 Firestore
+btnSaveRemind?.addEventListener("click", async () => {
     if (!currentUser) return;
 
-    const timeValue = remindTimeInput.value;
+    const remindVal = remindTimeInput.value;
+    const summaryVal = summaryTimeInput?.value || "22:00";
+
     try {
         const userPrefRef = doc(db, "users", currentUser.uid);
         await setDoc(userPrefRef, {
             email: currentUser.email,
-            remindTime: timeValue,
+            remindTime: remindVal,
+            summaryTime: summaryVal,
             lastUpdated: new Date()
         }, { merge: true });
 
-        alert(`已設定完成！每日 ${timeValue} 將作為你的提醒時間。`);
-        if (emailModal) emailModal.style.display = 'none';
+        localStorage.removeItem(`sentRemind_${currentUser.uid}`);
+        localStorage.removeItem(`sentSummary_${currentUser.uid}`);
+
+        alert(`設定成功！\n• 每日運動提醒：${remindVal}\n• 晚間紀錄結算：${summaryVal}`);
+        if (emailModal) emailModal.style.display = "none";
     } catch (e) {
         console.error("儲存偏好失敗:", e);
         alert("儲存設定失敗，請稍後再試。");
     }
 });
 
-// 6. 前端定時檢查（若網頁開著，時間到自動寄信）
-setInterval(() => {
-    if (!currentUser || !remindTimeInput) return;
+// 🌟 每 30 秒檢查一次：分別比對「運動提醒時間」與「晚間紀錄時間」
+setInterval(async () => {
+    if (!currentUser) return;
+
+    let targetRemind = remindTimeInput?.value;
+    let targetSummary = summaryTimeInput?.value;
+
+    if (!targetRemind || !targetSummary) {
+        try {
+            const snap = await getDoc(doc(db, "users", currentUser.uid));
+            const data = snap.data() || {};
+            if (data.remindTime) {
+                targetRemind = data.remindTime;
+                if (remindTimeInput) remindTimeInput.value = targetRemind;
+            }
+            if (data.summaryTime) {
+                targetSummary = data.summaryTime;
+                if (summaryTimeInput) summaryTimeInput.value = targetSummary;
+            }
+        } catch {
+            return;
+        }
+    }
 
     const now = new Date();
-    const currentHours = String(now.getHours()).padStart(2, '0');
-    const currentMinutes = String(now.getMinutes()).padStart(2, '0');
+    const currentHours = String(now.getHours()).padStart(2, "0");
+    const currentMinutes = String(now.getMinutes()).padStart(2, "0");
     const currentTimeStr = `${currentHours}:${currentMinutes}`;
+    const todayStr = getTodayRecordDateStr();
 
-    const todayStr = now.toLocaleDateString();
-    const lastSentDay = localStorage.getItem('lastReminderSentDate');
-
-    if (currentTimeStr === remindTimeInput.value && lastSentDay !== todayStr) {
-        sendWorkoutReminder(currentUser.email, currentUser.displayName);
-        localStorage.setItem('lastReminderSentDate', todayStr);
+    // 1. 檢查第一封：運動提醒信
+    const remindKey = `sentRemind_${currentUser.uid}`;
+    if (targetRemind && currentTimeStr === targetRemind && localStorage.getItem(remindKey) !== todayStr) {
+        localStorage.setItem(remindKey, todayStr);
+        const ok = await sendWorkoutReminder(currentUser);
+        if (!ok) localStorage.removeItem(remindKey);
     }
-}, 60000);
+
+    // 2. 檢查第二封：晚間今日紀錄結算信
+    const summaryKey = `sentSummary_${currentUser.uid}`;
+    if (targetSummary && currentTimeStr === targetSummary && localStorage.getItem(summaryKey) !== todayStr) {
+        localStorage.setItem(summaryKey, todayStr);
+        const ok = await sendDailySummaryReport(currentUser);
+        if (!ok) localStorage.removeItem(summaryKey);
+    }
+}, 30000);
