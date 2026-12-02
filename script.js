@@ -633,7 +633,7 @@ function closeTutorial() {
     if (btnTutorial) btnTutorial.textContent = "教學";
 }
 
-function updateTutorialVideoSrc(poseId) {
+function updateTutorialVideoSrc(poseId, { autoPlay = true } = {}) {
     if (!tutorialVideo) return;
     const poseItem = POSE_DATABASE.find(
         p => p.id.toLowerCase() === poseId.toLowerCase()
@@ -641,7 +641,6 @@ function updateTutorialVideoSrc(poseId) {
 
     if (poseItem?.videoUrl) {
         const embedUrl = new URL(poseItem.videoUrl);
-        // 🌟 強制加上靜音 (mute=1) 與自動播放 (autoplay=1)
         embedUrl.searchParams.set("autoplay", autoPlay ? "1" : "0");
         embedUrl.searchParams.set("mute", "1");
         embedUrl.searchParams.set("playsinline", "1");
@@ -661,7 +660,6 @@ quickSwitchSelect?.addEventListener("change", e => {
         currentWorkoutTitle.innerText = `${poseItem.title} 練習室`;
     }
 
-    // 若教學面板處於展開狀態，同步切換教學影片
     if (isTutorialVisible()) {
         updateTutorialVideoSrc(poseId, { autoPlay: false });
     }
@@ -686,14 +684,12 @@ btnTutorial?.addEventListener("click", () => {
         alert("這個動作尚未設定教學影片");
         return;
     }
-    
-    // 🌟 若剛好在介紹彈窗或倒數三秒期間點開教學，也先不自動播放，等倒數完再播
+
     const shouldAutoPlay = !isIntroActive && !countdownTimer;
     updateTutorialVideoSrc(selectedPoseId, { autoPlay: shouldAutoPlay });
-    
+
     tutorialVideoContainer.classList.remove("hidden-container");
     btnTutorial.textContent = "關閉教學";
-    // 🌟 不暫停語音與偵測，維持鏡頭運作
 });
 
 // ==========================================
