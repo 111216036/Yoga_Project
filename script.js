@@ -1300,14 +1300,14 @@ function analyzeSideStretch(lm) {
     if (missingParts.length > 0) {
         setText(
             sideStretchStatusDiv,
-            `請往後退，讓${missingParts.join("、")}完整入鏡`,
+            `請往後退，讓身體完整入鏡`,
             COLOR_ERR
         );
 
         setStatus("neutral");
         updateHold(false, "側腰拉伸");
 
-        queueHint("請往後退，讓肩膀、髖部、膝蓋與雙腳完整入鏡");
+        queueHint("請往後退，讓肩膀、膝蓋與雙腳完整入鏡");
         return;
     }
 
@@ -1474,7 +1474,7 @@ function analyzeTriangle(lm) {
     const isLeaningRight = wristR.y > hipR.y && wristL.y < shoulderL.y;
 
     if (!isLeaningLeft && !isLeaningRight) {
-        messages.push("請將上半身側傾，單手向下靠近腳踝，另一手向上延伸");
+        messages.push("將上半身側傾，單手向下靠近腳踝，另一手向上延伸");
     } else {
         const upElbowAngle = isLeaningLeft 
             ? calculateAngle(shoulderR, elbowR, wristR)
@@ -1532,14 +1532,14 @@ function analyzeSideLunge(lm) {
     if (missingParts.length > 0) {
         setText(
             sideLungeStatusDiv,
-            `請往後退，讓${missingParts.join("、")}完整入鏡`,
+            `請往後退，讓身體完整入鏡`,
             COLOR_ERR
         );
 
         setStatus("neutral");
         updateHold(false, "側弓箭步");
 
-        queueHint("請讓肩膀、髖部、膝蓋與雙腳完整入鏡");
+        queueHint("請讓肩膀、膝蓋與雙腳完整入鏡");
         return;
     }
 
@@ -1704,7 +1704,7 @@ function analyzeCrossArmStretch(lm) {
 
     if (!leftDetectable && !rightDetectable) {
         pauseDetection(
-            "請讓左手腕與右手肘，或右手腕與左手肘清楚入鏡"
+            "請讓雙肩清楚入鏡"
         );
         return;
     }
@@ -1778,7 +1778,7 @@ function analyzeWarrior2(lm) {
     const messages = [];
 
     if (!isLeftFront && !isRightFront) {
-        messages.push("請將雙腳大步跨開：前腳屈膝（約90度）、後腳打直");
+        messages.push("請將雙腳大步跨開：前腳屈膝約90度、後腳打直");
     } else {
         const bentAngle = isLeftFront ? leftKneeAngle : rightKneeAngle;
         const straightAngle = isLeftFront ? rightKneeAngle : leftKneeAngle;
@@ -1800,7 +1800,7 @@ function analyzeWarrior2(lm) {
     const elbowStraightR = calculateAngle(shoulderR, elbowR, wristR);
 
     if (armRaiseL < 65 || armRaiseR < 65) {
-        messages.push("雙臂請向前後兩側抬起，與地面平行");
+        messages.push("雙臂請向兩側抬起，與地面平行");
     } else if (armRaiseL > 115 || armRaiseR > 115) {
         messages.push("手臂抬太高了，保持水平即可");
     }
