@@ -661,10 +661,18 @@ function updateTutorialVideoSrc(poseId, { autoPlay = true } = {}) {
 
     if (poseItem?.videoUrl) {
         const embedUrl = new URL(poseItem.videoUrl);
+        const videoId = embedUrl.pathname.split("/").filter(Boolean).pop();
+        
         embedUrl.searchParams.set("autoplay", autoPlay ? "1" : "0");
         embedUrl.searchParams.set("mute", "1");
         embedUrl.searchParams.set("playsinline", "1");
         embedUrl.searchParams.set("rel", "0");
+        
+        if (videoId) {
+            embedUrl.searchParams.set("loop", "1");
+            embedUrl.searchParams.set("playlist", videoId);
+        }
+        
         tutorialVideo.src = embedUrl.toString();
     } else {
         tutorialVideo.removeAttribute("src");
