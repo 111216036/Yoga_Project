@@ -1709,4 +1709,5 @@ select:focus-visible {
     height: 100% !important;
     border: none;
     display: block;
+    pointer-events: none; /* 避免滑鼠移過去或誤點時跳出暫停圖示 */
 }
