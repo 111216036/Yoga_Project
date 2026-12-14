@@ -667,6 +667,10 @@ function updateTutorialVideoSrc(poseId, { autoPlay = true } = {}) {
         embedUrl.searchParams.set("mute", "1");
         embedUrl.searchParams.set("playsinline", "1");
         embedUrl.searchParams.set("rel", "0");
+        embedUrl.searchParams.set("controls", "0");        // 隱藏底部進度條與中間 || 圖示
+        embedUrl.searchParams.set("fs", "0");              // 隱藏全螢幕按鈕
+        embedUrl.searchParams.set("iv_load_policy", "3");  // 隱藏資訊卡與註解
+        embedUrl.searchParams.set("disablekb", "1");       // 停用鍵盤快捷鍵
         
         if (videoId) {
             embedUrl.searchParams.set("loop", "1");
